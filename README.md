@@ -16,7 +16,7 @@ I'm a **Backend Developer** who cares deeply about **System Design**, **distribu
 
 - 🔭 Currently exploring **distributed systems** and **microservices patterns**
 - 🧠 Learning **advanced system design** — caching, queuing, sharding
-- 🛠️ Always building: check my **[System Design Playground](https://github.com/utkarshhxd/System-Design-Playground)**
+- 🛠️ Always building: check my **[System Design Playground](https://github.com/utkarshdotxd/System-Design-Playground)**
 - 🤝 Open to **collaborating** on backend/open source projects
 - ⚡ Fun fact: I think in **flows and diagrams** before I write a single line
 
@@ -56,14 +56,14 @@ I'm a **Backend Developer** who cares deeply about **System Design**, **distribu
     <td width="50%">
       <h3>⚙️ System Design Playground</h3>
       <p>A hands-on repo where I implement system design concepts — rate limiters, LRU caches, consistent hashing, message queues and more.</p>
-      <a href="https://github.com/utkarshhxd/System-Design-Playground">
+      <a href="https://github.com/utkarshdotxd/System-Design-Playground">
         <img src="https://img.shields.io/badge/View%20Repo-181717?style=for-the-badge&logo=github"/>
       </a>
     </td>
     <td width="50%">
       <h3>🔔 Notify — Event-Driven Notifications</h3>
       <p>A TypeScript-based event-driven notification service. Built on pub/sub architecture with clean service separation.</p>
-      <a href="https://github.com/utkarshhxd/Notify-EventDrivenNotificationService">
+      <a href="https://github.com/utkarshdotxd/Notify-EventDrivenNotificationService">
         <img src="https://img.shields.io/badge/View%20Repo-181717?style=for-the-badge&logo=github"/>
       </a>
     </td>
@@ -72,14 +72,14 @@ I'm a **Backend Developer** who cares deeply about **System Design**, **distribu
     <td width="50%">
       <h3>🤝 CodeCollab</h3>
       <p>Real-time collaborative code editor. Multi-user sessions, live sync, and clean workspace design.</p>
-      <a href="https://github.com/utkarshhxd/CodeCollab">
+      <a href="https://github.com/utkarshdotxd/CodeCollab">
         <img src="https://img.shields.io/badge/View%20Repo-181717?style=for-the-badge&logo=github"/>
       </a>
     </td>
     <td width="50%">
       <h3>🔗 Unified Communication Protocol</h3>
       <p>A Go-based unified communication layer — exploring protocol abstraction and service interconnects.</p>
-      <a href="https://github.com/utkarshhxd/Unified-Communication-Protocol-main">
+      <a href="https://github.com/utkarshdotxd/Unified-Communication-Protocol-main">
         <img src="https://img.shields.io/badge/View%20Repo-181717?style=for-the-badge&logo=github"/>
       </a>
     </td>
@@ -92,10 +92,10 @@ I'm a **Backend Developer** who cares deeply about **System Design**, **distribu
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=utkarshhxd&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=A855F7&icon_color=A855F7&text_color=C9D1D9&rank_icon=github&include_all_commits=true&count_private=true" width="49%" />
-<img src="https://github-readme-streak-stats.herokuapp.com?user=utkarshhxd&theme=tokyonight&hide_border=true&background=0D1117&ring=A855F7&fire=F97316&currStreakLabel=A855F7" width="49%" />
+<img src="https://github-readme-stats.vercel.app/api?username=utkarshdotxd&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=A855F7&icon_color=A855F7&text_color=C9D1D9&rank_icon=github&include_all_commits=true&count_private=true" width="49%" />
+<img src="https://github-readme-streak-stats.herokuapp.com?user=utkarshdotxd&theme=tokyonight&hide_border=true&background=0D1117&ring=A855F7&fire=F97316&currStreakLabel=A855F7" width="49%" />
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=utkarshhxd&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=A855F7&text_color=C9D1D9&langs_count=8" width="49%" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=utkarshdotxd&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=A855F7&text_color=C9D1D9&langs_count=8" width="49%" />
 
 </div>
 
@@ -105,7 +105,7 @@ I'm a **Backend Developer** who cares deeply about **System Design**, **distribu
 
 <div align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=utkarshhxd&theme=tokyo-night&bg_color=0D1117&color=A855F7&line=7C3AED&point=F97316&hide_border=true" width="98%"/>
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=utkarshdotxd&theme=tokyo-night&bg_color=0D1117&color=A855F7&line=7C3AED&point=F97316&hide_border=true" width="98%"/>
 
 </div>
 
@@ -113,7 +113,7 @@ I'm a **Backend Developer** who cares deeply about **System Design**, **distribu
 
 <div align="center">
 
-[![Metrics](https://github.com/utkarshhxd/utkarshhxd/raw/main/github-metrics.svg)](https://github.com/utkarshhxd/utkarshhxd/blob/main/github-metrics.svg)
+[![Metrics](https://github.com/utkarshdotxd/utkarshdotxd/raw/main/github-metrics.svg)](https://github.com/utkarshdotxd/utkarshdotxd/blob/main/github-metrics.svg)
 
 </div>
 
@@ -131,7 +131,7 @@ I'm a **Backend Developer** who cares deeply about **System Design**, **distribu
 
 <div align="center">
 
-![Profile Views](https://komarev.com/ghpvc/?username=utkarshhxd&style=for-the-badge&color=A855F7&label=PROFILE+VIEWS)
+![Profile Views](https://komarev.com/ghpvc/?username=utkarshdotxd&style=for-the-badge&color=A855F7&label=PROFILE+VIEWS)
 
 </div>
 
