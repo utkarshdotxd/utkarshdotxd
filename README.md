@@ -131,7 +131,7 @@ I'm a **Backend Developer** who cares deeply about **System Design**, **distribu
 
 <div align="center">
 
-![Profile Views](https://komarev.com/ghpvc/?username=utkarshdotxd&style=for-the-badge&color=A855F7&label=PROFILE+VIEWS)
+![Profile Views](https://komarev.com/ghpvc/?username=utkarshhxd&style=for-the-badge&color=A855F7&label=PROFILE+VIEWS)
 
 </div>
 
