@@ -1,0 +1,30 @@
+name: Refresh profile
+
+# Redraws the live sections of the profile README (GitHub stats and open-source PR states) once a day.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Redraw status and upstream
+        run: python scripts/build.py --only=status,upstream
+        env:
+          # METRICS_TOKEN (a personal token) also counts PRs in private repos; github.token is the fallback
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+
+      - name: Commit if anything changed
+        run: |
+          git add assets
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "chore: refresh profile stats"
+          git push
