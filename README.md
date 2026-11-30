@@ -1,23 +1,23 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Utkarsh Patel, software engineer in Bengaluru, open to SDE roles"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Utkarsh Patel, AI-native software engineer in Bengaluru, open to SDE roles"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg"><img src="assets/flow-light.svg" width="100%" alt="How I ship: understand, design, build with AI agents, verify, ship, observe"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" width="100%" alt="Experience: Cruxhub, Secure E Solutions, SAIL; B.Tech at VIT Bhopal"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-services-dark.svg"><img src="assets/label-services-light.svg" width="100%" alt="Services"></picture>
 <p>
-<a href="https://github.com/utkarshdotxd/nm"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-nm-dark.svg"><img src="assets/card-nm-light.svg" width="49.4%" alt="nm"></picture></a>
-<a href="https://github.com/utkarshdotxd/Distributed-Graph-Database"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-graph-db-dark.svg"><img src="assets/card-graph-db-light.svg" width="49.4%" alt="graph-db"></picture></a>
+<a href="https://github.com/utkarshdotxd/repo-heal"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-repo-heal-dark.svg"><img src="assets/card-repo-heal-light.svg" width="49.4%" alt="repo-heal"></picture></a>
+<a href="https://github.com/utkarshdotxd/Dodge-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-dodge-ai-dark.svg"><img src="assets/card-dodge-ai-light.svg" width="49.4%" alt="dodge-ai"></picture></a>
 </p>
 <p>
+<a href="https://github.com/utkarshdotxd/nm"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-nm-dark.svg"><img src="assets/card-nm-light.svg" width="49.4%" alt="nm"></picture></a>
 <a href="https://github.com/utkarshdotxd/Notify-EventDrivenNotificationService"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-notify-dark.svg"><img src="assets/card-notify-light.svg" width="49.4%" alt="notify"></picture></a>
-<a href="https://github.com/utkarshdotxd/fretwise"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-fretwise-dark.svg"><img src="assets/card-fretwise-light.svg" width="49.4%" alt="fretwise"></picture></a>
 </p>
-<p align="center"><sub>also built · <a href="https://github.com/utkarshdotxd/CodeCollab">codecollab</a> · <a href="https://github.com/utkarshdotxd/DCache">dcache</a> · <a href="https://github.com/utkarshdotxd/System-Design-Playground">system-design-playground</a> · <a href="https://github.com/utkarshdotxd/realme-buds-control">realme-buds-control</a></sub></p>
+<p align="center"><sub>also built · <a href="https://github.com/utkarshdotxd/Distributed-Graph-Database">graph-db</a> · <a href="https://github.com/utkarshdotxd/fretwise">fretwise</a> · <a href="https://github.com/utkarshdotxd/CodeCollab">codecollab</a> · <a href="https://github.com/utkarshdotxd/DCache">dcache</a> · <a href="https://github.com/utkarshdotxd/System-Design-Playground">system-design-playground</a> · <a href="https://github.com/utkarshdotxd/realme-buds-control">realme-buds-control</a></sub></p>
 
 <a href="https://github.com/pulls?q=is%3Apr+author%3Autkarshdotxd+-user%3Autkarshdotxd"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/upstream-dark.svg"><img src="assets/upstream-light.svg" width="100%" alt="Open-source pull requests"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Stack: Python, TypeScript, NestJS, PostgreSQL, Kubernetes, Terraform, AWS, Prometheus"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg"><img src="assets/flow-light.svg" width="100%" alt="How I work: understand, design, build, ship, observe"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Stack: Python, TypeScript, Go, LLM APIs, RAG, Node.js, NestJS, FastAPI, AWS, Kubernetes, Terraform, PostgreSQL"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg"><img src="assets/status-light.svg" width="100%" alt="GitHub activity"></picture>
 

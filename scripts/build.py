@@ -35,8 +35,10 @@ def rect(x, y, w, h, rx=8, stroke="@ln", fill="@bg", dash=False, sw=1):
     d = ' stroke-dasharray="3 3"' if dash else ""
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}/>'
 
-def node(x, y, w, h, label, rx=6, size=11, dash=False):
-    return rect(x, y, w, h, rx, dash=dash) + T(x + w / 2, y + h / 2 + size * .36, label, size, "m", c="fg2", anchor="middle")
+def node(x, y, w, h, label, rx=6, size=11, dash=False, ai=False):
+    """ai=True draws the box in the accent colour: every LLM component reads the same way across the diagrams."""
+    return (rect(x, y, w, h, rx, "@ac" if ai else "@ln", dash=dash)
+            + T(x + w / 2, y + h / 2 + size * .36, label, size, "m", c="ac" if ai else "fg2", anchor="middle"))
 
 def line(d, arrow=True, dash=False):
     return (f'<path d="{d}" fill="none" stroke="@ln" stroke-width="1.2"'
@@ -84,7 +86,7 @@ h += T(808, 40, st, 12, "m", c="fg3", anchor="end") + pulse(808 - mw(st, 12) - 1
 h += T(32, 104, "Utkarsh Patel", 34, "s", 600, extra=(
     '<tspan class="m" fill="@ac" font-weight="400">_<animate attributeName="fill-opacity" values="1;1;0;0" '
     'keyTimes="0;.5;.5;1" dur="1.2s" repeatCount="indefinite"/></tspan>'))
-h += T(32, 136, "I build, deploy and run production systems, end to end.", 15, c="fg2")
+h += T(32, 136, "I ship fast with AI, and keep systems reliable and secure.", 15, c="fg2")
 # request trace: you -> GET /about -> utkarsh -> 200 OK
 h += line("M636 91 H700") + packet("M636 91 H700", 2.4)
 h += rect(580, 78, 52, 26, 13) + T(606, 95, "you", 12, "m", c="fg2", anchor="middle")
@@ -93,7 +95,7 @@ h += rect(704, 74, 104, 34, 8, "@fg3") + T(756, 96, "utkarsh", 13, "m", anchor="
 h += T(580, 130, "you are the client", 11, "m", c="fg3") + T(808, 130, "200 OK", 11, "m", 600, c="ac", anchor="end")
 h += f'<line x1="32" y1="166" x2="808" y2="166" stroke="@ln"/>'
 grid = [[("now", "Data & Automation Engineer, Cruxhub"), ("location", "Bengaluru, India")],
-        [("focus", "Reliability, infrastructure, backend"), ("open to", "SDE roles")],
+        [("focus", "AI-native backend and infrastructure"), ("open to", "SDE roles")],
         [("building", "nm, an email platform in Rust"), ("into", "Music, hardware, software")]]
 for r_, row in enumerate(grid):
     for c_, (k, v) in enumerate(row):
@@ -103,10 +105,10 @@ save("hero", 840, 290, h)
 
 # ---------- 01 experience: a deploy history, newest first ----------
 JOBS = [("Data & Automation Engineer", "Cruxhub", "aug 2026 – now · bengaluru",
-         "Run a 4-node k3s cluster on Azure with Terraform, GitHub Actions CI/CD and Prometheus/Grafana SLOs.",
+         "Run Kubernetes on Azure with Terraform, GitHub Actions CI/CD and Prometheus/Grafana monitoring.",
          ("250M+ records through a 7-stage data pipeline · 30M/day peak · email batches 88% faster", "ac")),
         ("Software Engineer Intern", "Secure E Solutions", "oct 2025 – may 2026 · noida",
-         "Docker on AWS, cloud migrations, Node/Express REST APIs and an early RAG pipeline.", None),
+         "Docker on AWS, cloud migrations, Node/Express REST APIs and a RAG pipeline on OpenAI and Claude.", None),
         ("Systems Intern", "SAIL", "may – jun 2025 · rourkela",
          "Automated file sync between engineering systems, cutting manual work by ~15%.", None),
         ("B.Tech, Computer Science", "VIT Bhopal", "2022 – 2026", "Cyber security and digital forensics track.",
@@ -114,7 +116,7 @@ JOBS = [("Data & Automation Engineer", "Cruxhub", "aug 2026 – now · bengaluru
 ys, y = [], 84
 for _, _, _, _, extra in JOBS:
     ys.append(y); y += 62 + (20 if extra else 0)
-ex = panel(840, ys[-1] + 76, "01 · experience", "deploy history")
+ex = panel(840, ys[-1] + 76, "02 · experience", "deploy history")
 ex += f'<line x1="44" y1="{ys[0] - 5}" x2="44" y2="{ys[-1] - 5}" stroke="@ln" stroke-width="1.2"/>'
 for i, ((role, org, when, desc, extra), y) in enumerate(zip(JOBS, ys)):
     if i == 0:  # current role: a filled dot with a slow ripple
@@ -128,26 +130,27 @@ for i, ((role, org, when, desc, extra), y) in enumerate(zip(JOBS, ys)):
     if extra: ex += T(68, y + 42, extra[0], 11, "m", c=extra[1])
 save("experience", 840, ys[-1] + 76, ex)
 
-# ---------- 05 how i work ----------
-steps = [("Understand", "ask why first"), ("Design", "sketch before code"), ("Build", "small, tested diffs"),
-         ("Ship", "ci/cd + terraform"), ("Observe", "slos + alerts")]
-f = panel(840, 150, "05 · how i work")
-xs = [100 + i * 160 for i in range(5)]
+# ---------- 01 how i ship: AI for speed, guardrails for safety ----------
+steps = [("Understand", "ask why first"), ("Design", "sketch before code"), ("Build", "with ai agents"),
+         ("Verify", "tests + scans"), ("Ship", "ci/cd + terraform"), ("Observe", "slos + alerts")]
+f = panel(840, 150, "01 · how i ship", "ai for speed · guardrails for safety")
+xs = [92 + i * 131.2 for i in range(len(steps))]
+last = len(steps) - 1
 f += f'<line x1="{xs[0]}" y1="76" x2="{xs[-1]}" y2="76" stroke="@ln" stroke-width="1.2"/>'
 period = 8
 for i, (word, cap) in enumerate(steps):
-    t = i / 4
+    t = i / last
     kt = sorted({0, max(t - .04, 0), t, min(t + .1, 1), 1})
     vals = ["1" if abs(k - t) < 1e-9 else ("1" if (t == 0 and k == 0) else "0") for k in kt]
-    f += f'<circle cx="{xs[i]}" cy="76" r="5" fill="@bg" stroke="@fg3" stroke-width="1.2"/>'
-    f += (f'<circle cx="{xs[i]}" cy="76" r="5" fill="@ac" opacity="0"><animate attributeName="opacity" dur="{period}s" '
+    f += f'<circle cx="{xs[i]:.1f}" cy="76" r="5" fill="@bg" stroke="@fg3" stroke-width="1.2"/>'
+    f += (f'<circle cx="{xs[i]:.1f}" cy="76" r="5" fill="@ac" opacity="0"><animate attributeName="opacity" dur="{period}s" '
           f'repeatCount="indefinite" values="{";".join(vals)}" keyTimes="{";".join(f"{k:.3f}" for k in kt)}"/></circle>')
     f += T(xs[i], 108, word, 15, anchor="middle") + T(xs[i], 128, cap, 11, "m", c="fg3", anchor="middle")
-f += packet(f"M{xs[0]} 76 H{xs[-1]}", period, 3.5)
+f += packet(f"M{xs[0]:.1f} 76 H{xs[-1]:.1f}", period, 3.5)
 save("flow", 840, 150, f)
 
 # ---------- section dividers ----------
-for name, label in [("label-services", "02 · services"), ("label-endpoints", "07 · endpoints")]:
+for name, label in [("label-services", "03 · services"), ("label-endpoints", "07 · endpoints")]:
     save(name, 840, 40, T(32, 26, label, 12, "m", c="fg3") +
          f'<line x1="{32 + mw(label, 12) + 14:.0f}" y1="22" x2="808" y2="22" stroke="@ln"/>')
 
@@ -162,18 +165,24 @@ nm += packet("M100 132 H310", 3.6)
 for i, l in enumerate(["web ui", "api", "queue", "smtp"]):
     nm += node(28 + i * 94, 116, 72, 32, l)
 
-gd = ""
-curves = []
-for i, s in enumerate(["shard a", "shard b", "shard c"]):
-    y = 100 + i * 28
-    curves.append(f"M114 134 C190 134 190 {y + 12} 258 {y + 12}")
-for c in curves: gd += line(c)
-gd += packets_in_turn(curves, 4.5)
-gd += node(28, 118, 84, 32, "router")
-for i, s in enumerate(["shard a", "shard b", "shard c"]):
-    y = 100 + i * 28
-    gd += rect(262, y, 120, 24, 6) + T(276, y + 16, s, 11, "m", c="fg2") + pulse(368, y + 12, 2.5, 2 + i * .4)
-gd += T(28, 180, "leader / follower · heartbeats", 10, "m", c="fg3")
+# repo-heal: an agent that scans a repo, lets Gemini propose fixes, gates them behind checks, then opens a PR
+rh, nw, ng = "", 58, 16
+for i in range(1, 5): rh += line(f"M{28 + i * (nw + ng) - ng + 1} 134 H{28 + i * (nw + ng) - 2}")
+rh += packet(f"M{28 + nw} 134 H{28 + 4 * (nw + ng)}", 4.2)
+for i, l in enumerate(["repo", "scan", "gemini", "checks", "pr"]):
+    rh += node(28 + i * (nw + ng), 118, nw, 32, l, size=10, ai=(l == "gemini"))
+rh += T(28, 180, "rule checks + llm fixes · opens a pull request", 10, "m", c="fg3")
+
+# dodge-ai: plain-English question -> Gemini writes Cypher -> answered from an order-to-cash graph in Neo4j
+da = rect(28, 118, 104, 32, 16) + T(80, 138, "unpaid orders?", 10, "m", c="fg2", anchor="middle")
+da += line("M134 134 H156") + line("M224 134 H276") + T(250, 126, "cypher", 9, "m", c="fg3", anchor="middle")
+gp = {"o": (288, 134), "d": (330, 108), "i": (330, 160), "p": (372, 134)}  # order, delivery, invoice, payment
+for a, b in [("o", "d"), ("o", "i"), ("d", "p"), ("i", "p")]:
+    da += f'<line x1="{gp[a][0]}" y1="{gp[a][1]}" x2="{gp[b][0]}" y2="{gp[b][1]}" stroke="@ln" stroke-width="1.2"/>'
+da += packets_in_turn(["M288 134 L330 108 L372 134", "M288 134 L330 160 L372 134"], 4)
+for x, y in gp.values(): da += f'<circle cx="{x}" cy="{y}" r="8" fill="@bg" stroke="@fg3" stroke-width="1.2"/>'
+da += node(160, 118, 62, 32, "gemini", size=10, ai=True)
+da += T(28, 180, "plain english → cypher → neo4j", 10, "m", c="fg3")
 
 no = ""
 chans = []
@@ -189,21 +198,13 @@ for s, yc in chans: no += node(296, yc - 10, 60, 20, s, rx=10, size=10)
 no += node(180, 164, 68, 20, "dlq", rx=5, size=10, dash=True)
 no += T(28, 180, "10 workers · 4 retries", 10, "m", c="fg3")
 
-w1 = "M104 134 q6 -9 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"
-w2 = "M104 134 q6 9 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"
-fw = rect(28, 118, 64, 32, 16) + T(60, 138, "mic", 11, "m", c="fg2", anchor="middle")
-fw += (f'<path d="{w1}" fill="none" stroke="@ac" stroke-width="1.5" stroke-linecap="round">'
-       f'<animate attributeName="d" values="{w1};{w2};{w1}" dur="1.6s" repeatCount="indefinite"/></path>')
-fw += line("M202 134 H214") + node(218, 118, 56, 32, "fft") + line("M276 134 H300")
-fw += T(382, 138, "E2", 20, "s", 600, c="ac", anchor="end") + T(382, 156, "in tune", 10, "m", c="fg3", anchor="end")
-
-CARDS = [("nm", "nm", "rust · postgres", "Self-hosted email marketing platform", nm),
-         ("graph-db", "Distributed-Graph-Database", "go · grpc · badger", "Sharded graph database, from scratch", gd),
-         ("notify", "Notify-EventDrivenNotificationService", "ts · bullmq · redis", "Event-driven notifications with retries", no),
-         ("fretwise", "fretwise", "ts · web audio", "Guitar app that listens through your mic", fw)]
+CARDS = [("repo-heal", "repo-heal", "next.js · fastapi · gemini", "AI agent that fixes repos and opens PRs", rh),
+         ("dodge-ai", "Dodge-AI", "gemini · neo4j · node", "Ask business data questions in plain English", da),
+         ("nm", "nm", "rust · postgres", "Self-hosted email marketing platform", nm),
+         ("notify", "Notify-EventDrivenNotificationService", "ts · bullmq · redis", "Event-driven notifications with retries", no)]
 for key, _, tags, desc, dia in CARDS: save(f"card-{key}", 410, 196, card(key, tags, desc, dia))
-ALSO = [("codecollab", "CodeCollab"), ("dcache", "DCache"), ("system-design-playground", "System-Design-Playground"),
-        ("realme-buds-control", "realme-buds-control")]
+ALSO = [("graph-db", "Distributed-Graph-Database"), ("fretwise", "fretwise"), ("codecollab", "CodeCollab"),
+        ("dcache", "DCache"), ("system-design-playground", "System-Design-Playground"), ("realme-buds-control", "realme-buds-control")]
 
 # ---------- 03 upstream ----------
 # live states from GitHub (open -> merged changes on its own); tidier display titles for the PRs I know
@@ -221,7 +222,7 @@ order = list(NICE) + sorted(r for r in best if r not in NICE)
 prs = [(r, NICE.get(r, best[r][0])[:58], "merged" if best[r][1] == "merged" else "in review") for r in order if r in best][:5]
 assert prs, "no upstream PRs found"
 uh = 80 + len(prs) * 52
-u = panel(840, uh, "03 · upstream", "open-source patches")
+u = panel(840, uh, "04 · upstream", "open-source patches")
 centers = [94 + i * 52 for i in range(len(prs))]
 mid = (centers[0] + centers[-1]) / 2
 paths = [f"M146 {mid} C196 {mid} 196 {c} 238 {c}" for c in centers]
@@ -239,14 +240,15 @@ for i, (repo, title, state) in enumerate(prs):
           + T(808 - pw / 2, c + 4, state, 11, "m", 600, c="bg" if merged else "ac", anchor="middle"))
 save("upstream", 840, uh, u)
 
-# ---------- 04 stack (from the resume) ----------
-layers = [("languages", ["Python", "TypeScript", "JavaScript", "Bash", "C++"]),
-          ("backend", ["NestJS", "Node.js", "Express", "Next.js", "React", "BullMQ"]),
-          ("data", ["PostgreSQL", "Redis", "MongoDB", "Prisma", "ETL pipelines"]),
-          ("infra", ["Kubernetes (k3s)", "Docker", "Terraform", "GitHub Actions", "Linux"]),
-          ("cloud + ops", ["AWS", "Azure", "Oracle Cloud", "Prometheus", "Grafana"]),
-          ("ai", ["OpenAI API", "Claude API", "pgvector"])]
-s = panel(840, 76 + len(layers) * 32, "04 · stack")
+# ---------- 05 stack: in-demand skills, limited to ones the resume or public repos back up ----------
+layers = [("languages", ["Python", "TypeScript", "JavaScript", "Go", "SQL", "Bash"]),
+          ("ai tooling", ["Claude Code", "OpenCode", "agentic workflows", "MCP"]),
+          ("llm apps", ["OpenAI, Claude, Gemini, DeepSeek APIs", "RAG", "pgvector", "AI agents"]),
+          ("backend + web", ["Node.js", "NestJS", "FastAPI", "Express", "React", "Next.js"]),
+          ("cloud + devops", ["AWS", "Azure", "Kubernetes", "Docker", "Terraform", "GitHub Actions"]),
+          ("data", ["PostgreSQL", "Redis", "MongoDB", "Neo4j", "BullMQ", "ETL pipelines"]),
+          ("observability", ["Prometheus", "Grafana", "SLOs", "incident response"])]
+s = panel(840, 76 + len(layers) * 32, "05 · stack")
 for i, (k, items) in enumerate(layers):
     y = 84 + i * 32
     if i: s += f'<line x1="32" y1="{y - 20}" x2="808" y2="{y - 20}" stroke="@ln"/>'
@@ -345,7 +347,9 @@ cards_md = "\n".join(
     f'<a href="{GH}/{CARDS[i+1][1]}">{pic("card-" + CARDS[i+1][0], "49.4%", CARDS[i+1][0])}</a>\n</p>' for i in (0, 2))
 also = " · ".join(f'<a href="{GH}/{r}">{n}</a>' for n, r in ALSO)
 eps_md = "\n".join(f'<a href="{href}">{pic(name, "32.8%", path.strip("/"))}</a>' for name, _, path, _, _, href in EPS)
-readme = f"""{pic("hero", alt="Utkarsh Patel, software engineer in Bengaluru, open to SDE roles")}
+readme = f"""{pic("hero", alt="Utkarsh Patel, AI-native software engineer in Bengaluru, open to SDE roles")}
+
+{pic("flow", alt="How I ship: understand, design, build with AI agents, verify, ship, observe")}
 
 {pic("experience", alt="Experience: Cruxhub, Secure E Solutions, SAIL; B.Tech at VIT Bhopal")}
 
@@ -355,9 +359,7 @@ readme = f"""{pic("hero", alt="Utkarsh Patel, software engineer in Bengaluru, op
 
 <a href="https://github.com/pulls?q=is%3Apr+author%3Autkarshdotxd+-user%3Autkarshdotxd">{pic("upstream", alt="Open-source pull requests")}</a>
 
-{pic("stack", alt="Stack: Python, TypeScript, NestJS, PostgreSQL, Kubernetes, Terraform, AWS, Prometheus")}
-
-{pic("flow", alt="How I work: understand, design, build, ship, observe")}
+{pic("stack", alt="Stack: Python, TypeScript, Go, LLM APIs, RAG, Node.js, NestJS, FastAPI, AWS, Kubernetes, Terraform, PostgreSQL")}
 
 {pic("status", alt="GitHub activity")}
 
