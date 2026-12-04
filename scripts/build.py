@@ -96,7 +96,7 @@ h += T(580, 130, "you are the client", 11, "m", c="fg3") + T(808, 130, "200 OK",
 h += f'<line x1="32" y1="166" x2="808" y2="166" stroke="@ln"/>'
 grid = [[("now", "Data & Automation Engineer, Cruxhub"), ("location", "Bengaluru, India")],
         [("focus", "AI-native backend and infrastructure"), ("open to", "SDE roles")],
-        [("building", "nm, an email platform in Rust"), ("into", "Music, hardware, software")]]
+        [("building", "Paperwing, an email platform in Rust"), ("into", "Music, hardware, software")]]
 for r_, row in enumerate(grid):
     for c_, (k, v) in enumerate(row):
         x, y = 32 + c_ * 408, 204 + r_ * 30
@@ -200,7 +200,7 @@ no += T(28, 180, "10 workers · 4 retries", 10, "m", c="fg3")
 
 CARDS = [("repo-heal", "repo-heal", "next.js · fastapi · gemini", "AI agent that fixes repos and opens PRs", rh),
          ("dodge-ai", "Dodge-AI", "gemini · neo4j · node", "Ask business data questions in plain English", da),
-         ("nm", "nm", "rust · postgres", "Self-hosted email marketing platform", nm),
+         ("paperwing", "paperwing", "rust · postgres", "Self-hosted email marketing platform", nm),
          ("notify", "Notify-EventDrivenNotificationService", "ts · bullmq · redis", "Event-driven notifications with retries", no)]
 for key, _, tags, desc, dia in CARDS: save(f"card-{key}", 410, 196, card(key, tags, desc, dia))
 ALSO = [("graph-db", "Distributed-Graph-Database"), ("fretwise", "fretwise"), ("codecollab", "CodeCollab"),

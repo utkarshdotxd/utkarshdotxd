@@ -10,7 +10,7 @@
 <a href="https://github.com/utkarshdotxd/Dodge-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-dodge-ai-dark.svg"><img src="assets/card-dodge-ai-light.svg" width="49.4%" alt="dodge-ai"></picture></a>
 </p>
 <p>
-<a href="https://github.com/utkarshdotxd/nm"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-nm-dark.svg"><img src="assets/card-nm-light.svg" width="49.4%" alt="nm"></picture></a>
+<a href="https://github.com/utkarshdotxd/paperwing"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-paperwing-dark.svg"><img src="assets/card-paperwing-light.svg" width="49.4%" alt="paperwing"></picture></a>
 <a href="https://github.com/utkarshdotxd/Notify-EventDrivenNotificationService"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-notify-dark.svg"><img src="assets/card-notify-light.svg" width="49.4%" alt="notify"></picture></a>
 </p>
 <p align="center"><sub>also built · <a href="https://github.com/utkarshdotxd/Distributed-Graph-Database">graph-db</a> · <a href="https://github.com/utkarshdotxd/fretwise">fretwise</a> · <a href="https://github.com/utkarshdotxd/CodeCollab">codecollab</a> · <a href="https://github.com/utkarshdotxd/DCache">dcache</a> · <a href="https://github.com/utkarshdotxd/System-Design-Playground">system-design-playground</a> · <a href="https://github.com/utkarshdotxd/realme-buds-control">realme-buds-control</a></sub></p>
