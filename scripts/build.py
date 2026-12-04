@@ -5,7 +5,7 @@ Every section is drawn once with colour tokens (@fg, @ac, ...) and written twice
 
 Run from the repo root (needs the gh CLI, logged in or with GH_TOKEN set):
   python scripts/build.py                        # every SVG in assets/
-  python scripts/build.py --only=status,upstream # just the live sections (what the daily workflow runs)
+  python scripts/build.py --only=status          # just the live section  (what the daily workflow runs)
   python scripts/build.py --readme --preview     # also rewrite README.md and write preview.html
 """
 import base64, html, json, os, re, subprocess, sys, urllib.parse, urllib.request
@@ -150,7 +150,7 @@ f += packet(f"M{xs[0]:.1f} 76 H{xs[-1]:.1f}", period, 3.5)
 save("flow", 840, 150, f)
 
 # ---------- section dividers ----------
-for name, label in [("label-services", "03 · services"), ("label-endpoints", "07 · endpoints")]:
+for name, label in [("label-services", "03 · services"), ("label-endpoints", "06 · endpoints")]:
     save(name, 840, 40, T(32, 26, label, 12, "m", c="fg3") +
          f'<line x1="{32 + mw(label, 12) + 14:.0f}" y1="22" x2="808" y2="22" stroke="@ln"/>')
 
@@ -206,40 +206,6 @@ for key, _, tags, desc, dia in CARDS: save(f"card-{key}", 410, 196, card(key, ta
 ALSO = [("graph-db", "Distributed-Graph-Database"), ("fretwise", "fretwise"), ("codecollab", "CodeCollab"),
         ("dcache", "DCache"), ("system-design-playground", "System-Design-Playground"), ("realme-buds-control", "realme-buds-control")]
 
-# ---------- 03 upstream ----------
-# live states from GitHub (open -> merged changes on its own); tidier display titles for the PRs I know
-NICE = {"apache/echarts": "feat: overflow 'fit' for text labels", "ecomfe/zrender": "fix(text): improve overflow fit",
-        "RocketChat/Rocket.Chat": "fix: remove @std/io from the deno runtime",
-        "Rekhansh-deshmukh/Malicious-URL-Detector": "remove lightgbm and xgboost"}
-found = json.loads(subprocess.run(["gh", "search", "prs", "--author", "utkarshdotxd", "--limit", "100", "--json",
-                                   "repository,state,title,updatedAt"], capture_output=True, text=True, check=True).stdout)
-best = {}
-for p in sorted(found, key=lambda p: p["updatedAt"], reverse=True):  # newest first; merged beats open per repo
-    repo = p["repository"]["nameWithOwner"]
-    if repo.lower().startswith("utkarshdotxd/") or p["state"] not in ("open", "merged"): continue
-    if repo not in best or (p["state"] == "merged" and best[repo][1] != "merged"): best[repo] = (p["title"], p["state"])
-order = list(NICE) + sorted(r for r in best if r not in NICE)
-prs = [(r, NICE.get(r, best[r][0])[:58], "merged" if best[r][1] == "merged" else "in review") for r in order if r in best][:5]
-assert prs, "no upstream PRs found"
-uh = 80 + len(prs) * 52
-u = panel(840, uh, "04 · upstream", "open-source patches")
-centers = [94 + i * 52 for i in range(len(prs))]
-mid = (centers[0] + centers[-1]) / 2
-paths = [f"M146 {mid} C196 {mid} 196 {c} 238 {c}" for c in centers]
-for p in paths: u += line(p, arrow=False)
-u += packets_in_turn(paths, 6, 2.5)
-u += rect(32, mid - 18, 112, 36, 8, "@fg3") + T(88, mid + 5, "utkarsh", 13, "m", anchor="middle")
-for i, (repo, title, state) in enumerate(prs):
-    c = centers[i]
-    u += f'<circle cx="240" cy="{c}" r="2.5" fill="@fg3"/>'
-    u += T(256, c - 4, repo, 13, "m", 600) + T(256, c + 15, title, 13, c="fg2")
-    if i: u += f'<line x1="256" y1="{c - 26}" x2="808" y2="{c - 26}" stroke="@ln"/>'
-    pw = mw(state, 11) + 20
-    merged = state == "merged"
-    u += (rect(f"{808 - pw:.1f}", c - 11, f"{pw:.1f}", 22, 11, "@ac", "@ac" if merged else "none")
-          + T(808 - pw / 2, c + 4, state, 11, "m", 600, c="bg" if merged else "ac", anchor="middle"))
-save("upstream", 840, uh, u)
-
 # ---------- 05 stack: in-demand skills, limited to ones the resume or public repos back up ----------
 layers = [("languages", ["Python", "TypeScript", "JavaScript", "Go", "SQL", "Bash"]),
           ("ai tooling", ["Claude Code", "OpenCode", "agentic workflows", "MCP"]),
@@ -248,7 +214,7 @@ layers = [("languages", ["Python", "TypeScript", "JavaScript", "Go", "SQL", "Bas
           ("cloud + devops", ["AWS", "Azure", "Kubernetes", "Docker", "Terraform", "GitHub Actions"]),
           ("data", ["PostgreSQL", "Redis", "MongoDB", "Neo4j", "BullMQ", "ETL pipelines"]),
           ("observability", ["Prometheus", "Grafana", "SLOs", "incident response"])]
-s = panel(840, 76 + len(layers) * 32, "05 · stack")
+s = panel(840, 76 + len(layers) * 32, "04 · stack")
 for i, (k, items) in enumerate(layers):
     y = 84 + i * 32
     if i: s += f'<line x1="32" y1="{y - 20}" x2="808" y2="{y - 20}" stroke="@ln"/>'
@@ -264,7 +230,7 @@ cc = gu["contributionsCollection"]
 days = [d["contributionCount"] for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]][-90:]
 stats = [(cc["contributionCalendar"]["totalContributions"], "contributions · 1y"), (cc["totalCommitContributions"], "commits · 1y"),
          (gu["pullRequests"]["totalCount"], "pull requests"), (gu["repositories"]["totalCount"], "public repos")]
-sv = panel(840, 236, "06 · status",f"live from github · updated {date.today():%d %b %Y}".lower())
+sv = panel(840, 236, "05 · status",f"live from github · updated {date.today():%d %b %Y}".lower())
 for i, (v, l) in enumerate(stats):
     sv += T(32 + i * 196, 104, str(v), 28, "s", 600) + T(32 + i * 196, 126, l, 11, "m", c="fg3")
 top, base, bw = max(1, max(days)), 200, 776 / 90
@@ -356,8 +322,6 @@ readme = f"""{pic("hero", alt="Utkarsh Patel, AI-native software engineer in Ben
 {pic("label-services", alt="Services")}
 {cards_md}
 <p align="center"><sub>also built · {also}</sub></p>
-
-<a href="https://github.com/pulls?q=is%3Apr+author%3Autkarshdotxd+-user%3Autkarshdotxd">{pic("upstream", alt="Open-source pull requests")}</a>
 
 {pic("stack", alt="Stack: Python, TypeScript, Go, LLM APIs, RAG, Node.js, NestJS, FastAPI, AWS, Kubernetes, Terraform, PostgreSQL")}
 

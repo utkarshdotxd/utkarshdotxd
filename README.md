@@ -15,8 +15,6 @@
 </p>
 <p align="center"><sub>also built · <a href="https://github.com/utkarshdotxd/Distributed-Graph-Database">graph-db</a> · <a href="https://github.com/utkarshdotxd/fretwise">fretwise</a> · <a href="https://github.com/utkarshdotxd/CodeCollab">codecollab</a> · <a href="https://github.com/utkarshdotxd/DCache">dcache</a> · <a href="https://github.com/utkarshdotxd/System-Design-Playground">system-design-playground</a> · <a href="https://github.com/utkarshdotxd/realme-buds-control">realme-buds-control</a></sub></p>
 
-<a href="https://github.com/pulls?q=is%3Apr+author%3Autkarshdotxd+-user%3Autkarshdotxd"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/upstream-dark.svg"><img src="assets/upstream-light.svg" width="100%" alt="Open-source pull requests"></picture></a>
-
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Stack: Python, TypeScript, Go, LLM APIs, RAG, Node.js, NestJS, FastAPI, AWS, Kubernetes, Terraform, PostgreSQL"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/status-dark.svg"><img src="assets/status-light.svg" width="100%" alt="GitHub activity"></picture>

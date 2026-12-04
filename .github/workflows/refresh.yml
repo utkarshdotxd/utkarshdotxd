@@ -1,6 +1,6 @@
 name: Refresh profile
 
-# Redraws the live sections of the profile README (GitHub stats and open-source PR states) once a day.
+# Redraws the live section of the profile README (GitHub stats) once a day.
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -15,8 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Redraw status and upstream
-        run: python scripts/build.py --only=status,upstream
+      - name: Redraw status
+        run: python scripts/build.py --only=status
         env:
           # METRICS_TOKEN (a personal token) also counts PRs in private repos; github.token is the fallback
           GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
